@@ -64,6 +64,10 @@ patch -p1 --fuzz=6 --no-backup-if-mismatch < ../patches/jdk21u_android.diff
 # glibc 2.42 在 <stdlib.h> 新增 uabs(int)，与 HotSpot 的 static inline uabs() 冲突，
 # 8354941（21.0.8）才把它改名为 g_uabs，这里单独 backport。
 patch -p1 --fuzz=6 --no-backup-if-mismatch < ../patches/jdk21u_glibc242_uabs.diff
+# GitHub runner 的 date 来自 uutils coreutils，--version 输出不含 GNU/BusyBox，
+# 21.0.1 的检测会误判为 BSD date 并走 -j 分支，导致 SOURCE_DATE_ISO_8601 为空、
+# jmod --date 拿到空值。21.0.8 上游已支持 uutils，这里单独 backport。
+patch -p1 --fuzz=6 --no-backup-if-mismatch < ../patches/jdk21u_uutils_date.diff
 
 bash ./configure \
     --with-boot-jdk=$BOOT_JDK \
