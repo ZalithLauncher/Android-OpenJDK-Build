@@ -61,9 +61,13 @@ git reset --hard && git clean -df src/ > /dev/null
 patch -p1 --fuzz=6 --no-backup-if-mismatch < ../patches/jdk21u_android.diff
 # jdk-21.0.1-ga 的 UnixNativeDispatcher.c 还没有 statx/utimensat 相关代码，
 # 21.0.12 专用的 getgr*_r shim 补丁在这里不适用，跳过。
+# glibc 2.42 在 <stdlib.h> 新增 uabs(int)，与 HotSpot 的 static inline uabs() 冲突，
+# 8354941（21.0.8）才把它改名为 g_uabs，这里单独 backport。
+patch -p1 --fuzz=6 --no-backup-if-mismatch < ../patches/jdk21u_glibc242_uabs.diff
 
 bash ./configure \
     --with-boot-jdk=$BOOT_JDK \
+    --with-copyright-year=2023 \
     --openjdk-target=$TARGET \
     --with-extra-cflags="$CFLAGS" \
     --with-extra-cxxflags="$CFLAGS" \
