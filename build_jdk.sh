@@ -59,8 +59,8 @@ cd openjdk
 # while patch --fuzz absorbs them.
 git reset --hard && git clean -df src/ > /dev/null
 patch -p1 --fuzz=6 --no-backup-if-mismatch < ../patches/jdk21u_android.diff
-# 21.0.12-specific: bionic getgr*_r shims and the utimensat declaration
-git apply --whitespace=fix ../patches/jdk21u_android_21.0.12.diff
+# jdk-21.0.1-ga 的 UnixNativeDispatcher.c 还没有 statx/utimensat 相关代码，
+# 21.0.12 专用的 getgr*_r shim 补丁在这里不适用，跳过。
 
 bash ./configure \
     --with-boot-jdk=$BOOT_JDK \
