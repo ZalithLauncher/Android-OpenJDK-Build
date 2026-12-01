@@ -59,8 +59,8 @@ cd openjdk
 # while patch --fuzz absorbs them.
 git reset --hard && git clean -df src/ > /dev/null
 # UnixNativeDispatcher.c 的 hunk 属于 21.0.12 才有的 statx/utimensat 支持，21.0.1 上
-# fuzz 会把它们错位到 futimes0 里而漏掉变量声明，直接排除该文件。
-patch -p1 --fuzz=6 --no-backup-if-mismatch --exclude=UnixNativeDispatcher.c < ../patches/jdk21u_android.diff
+# 会错位成未声明变量，已从 jdk21u_android.diff 中移除该文件段。
+patch -p1 --fuzz=6 --no-backup-if-mismatch < ../patches/jdk21u_android.diff
 # glibc 2.42 在 <stdlib.h> 新增 uabs(int)，与 HotSpot 的 static inline uabs() 冲突，
 # 8354941（21.0.8）才把它改名为 g_uabs，这里单独 backport。
 patch -p1 --fuzz=6 --no-backup-if-mismatch < ../patches/jdk21u_glibc242_uabs.diff
