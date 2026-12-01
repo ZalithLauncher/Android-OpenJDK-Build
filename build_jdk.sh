@@ -69,6 +69,10 @@ patch -p1 --fuzz=6 --no-backup-if-mismatch < ../patches/jdk21u_glibc242_uabs.dif
 # jmod --date 拿到空值。21.0.8 上游已支持 uutils，这里单独 backport。
 patch -p1 --fuzz=6 --no-backup-if-mismatch < ../patches/jdk21u_uutils_date.diff
 
+# bionic 没有 getgr*_r，21.0.1 直接调用它们在 Android 上会链接失败，
+# 这里补上基于非重入版本的 shim。
+patch -p1 --fuzz=6 --no-backup-if-mismatch < ../patches/jdk21u_android_getgr_shim.diff
+
 bash ./configure \
     --with-boot-jdk=$BOOT_JDK \
     --with-copyright-year=2023 \

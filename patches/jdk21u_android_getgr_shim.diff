@@ -1,0 +1,43 @@
+diff --git a/src/java.base/unix/native/libnio/fs/UnixNativeDispatcher.c b/src/java.base/unix/native/libnio/fs/UnixNativeDispatcher.c
+index 90c0a52d7..f74c1a44e 100644
+--- a/src/java.base/unix/native/libnio/fs/UnixNativeDispatcher.c
++++ b/src/java.base/unix/native/libnio/fs/UnixNativeDispatcher.c
+@@ -88,6 +88,38 @@
+ /**
+  * Size of password or group entry when not available via sysconf
+  */
++#ifdef __ANDROID__
++/*
++ * bionic does not provide the reentrant getgr*_r family. Fall back to the
++ * non-reentrant variants; callers do not rely on buf, they only read the
++ * returned struct group.
++ */
++int getgrgid_r(gid_t gid, struct group* grp, char* buf, size_t buflen, struct group** result) {
++
++  *result = NULL;
++  errno = 0;
++  grp = getgrgid(gid);
++  if (grp == NULL) {
++        return errno;
++  }
++  // buf not used by caller
++  *result = grp;
++  return 0;
++}
++
++int getgrnam_r(const char *name, struct group* grp, char* buf, size_t buflen, struct group** result) {
++
++  *result = NULL;
++  errno = 0;
++  grp = getgrnam(name);
++  if (grp == NULL) {
++        return errno;
++  }
++  // buf not used by caller
++  *result = grp;
++  return 0;
++}
++#endif
+ #define ENT_BUF_SIZE   1024
+ 
+ #define RESTARTABLE(_cmd, _result) do { \
