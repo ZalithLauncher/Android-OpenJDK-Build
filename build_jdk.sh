@@ -26,6 +26,9 @@ platform_args="--with-toolchain-type=gcc \
 AUTOCONF_x11arg="--x-includes=$ANDROID_INCLUDE/X11"
 
 export BOOT_JDK=$PWD/jdk-10.0.2
+# 用 Temurin 11 作外部 build JDK：自编译 build JDK 在当前 runner 的
+# jmod 阶段会 SIGSEGV（ObjectSynchronizer::inflate），直接复用现成 JDK
+export BUILD_JDK_HOME=$(ls -d $PWD/jdk-11.0.* | head -1)
 export CFLAGS+=" -DANDROID"
 export LDFLAGS+=" -L$PWD/dummy_libs"
 
@@ -49,6 +52,7 @@ patch -p1 --fuzz=6 --no-backup-if-mismatch < ../patches/jdk11u_uabs_glibc242.dif
 
 bash ./configure \
     --with-boot-jdk=$BOOT_JDK \
+    --with-build-jdk=$BUILD_JDK_HOME \
     --openjdk-target=$TARGET \
     --with-extra-cflags="$CFLAGS" \
     --with-extra-cxxflags="$CFLAGS" \
