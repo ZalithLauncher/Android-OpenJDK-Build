@@ -44,6 +44,8 @@ cd openjdk
 git reset --hard
 # 不用 --reject：任何 hunk 被拒绝都应立即失败，而不是留下 .rej 后继续构建
 git apply --whitespace=fix ../patches/jdk11u_android.diff
+# glibc 2.42 的 uabs() 命名冲突，openjdk/jdk11u 官方 8354941 backport
+patch -p1 --fuzz=6 --no-backup-if-mismatch < ../patches/jdk11u_uabs_glibc242.diff
 
 bash ./configure \
     --with-boot-jdk=$BOOT_JDK \
