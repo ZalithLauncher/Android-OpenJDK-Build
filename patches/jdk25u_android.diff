@@ -1408,7 +1408,7 @@ new file mode 100644
 index 000000000..7018b6ce2
 --- /dev/null
 +++ b/src/java.base/share/native/libtinyiconv/iconv.cpp
-@@ -0,0 +1,438 @@
+@@ -0,0 +1,443 @@
 +/*
 + * Copyright (C) 2017 The Android Open Source Project
 + * All rights reserved.
@@ -1814,7 +1814,12 @@ index 000000000..7018b6ce2
 +};
 +
 +iconv_t iconv_open(const char* __dst_encoding, const char* __src_encoding) {
-+  iconv_t result = iconv_t();
++  iconv_t result = (iconv_t) malloc(sizeof(struct __iconv_t));
++  if (result == NULL) {
++    errno = ENOMEM;
++    return INVALID_ICONV_T;
++  }
++  memset(result, 0, sizeof(struct __iconv_t));
 +  result->mode = ERROR;
 +  if (!__parse_encoding(__src_encoding, &result->src_encoding, 0 /* nullptr */) ||
 +      !__parse_encoding(__dst_encoding, &result->dst_encoding, &result->mode)) {
