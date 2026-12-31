@@ -43,7 +43,8 @@ cd openjdk
 
 # Apply patches
 git reset --hard
-git apply --reject --whitespace=fix ../patches/jdk25u_android.diff || echo "git apply failed (Android patch set)"
+# 不用 --reject：任何 hunk 被拒绝都应立即失败，而不是留下 .rej 后继续构建
+git apply --whitespace=fix ../patches/jdk25u_android.diff
 
 bash ./configure \
     --with-boot-jdk=$BOOT_JDK \
