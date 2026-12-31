@@ -25,10 +25,9 @@ platform_args="--with-toolchain-type=gcc \
   "
 AUTOCONF_x11arg="--x-includes=$ANDROID_INCLUDE/X11"
 
-export BOOT_JDK=$PWD/jdk-10.0.2
-# 用 Temurin 11 作外部 build JDK：自编译 build JDK 在当前 runner 的
-# jmod 阶段会 SIGSEGV（ObjectSynchronizer::inflate），直接复用现成 JDK
+# Temurin 11 同时充当 boot JDK（javac）与外部 build JDK（--with-build-jdk）
 export BUILD_JDK_HOME=$(ls -d $PWD/jdk-11.0.* | head -1)
+export BOOT_JDK=$BUILD_JDK_HOME
 export CFLAGS+=" -DANDROID"
 export LDFLAGS+=" -L$PWD/dummy_libs"
 
