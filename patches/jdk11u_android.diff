@@ -1,5 +1,5 @@
 diff --git a/make/autoconf/build-aux/config.sub b/make/autoconf/build-aux/config.sub
-index 3c280ac7c0f28f2c7d5b90267f23411e31b0c835..47111c9d8e0f0ccf76252652ba5436459852ecfb 100644
+index 3c280ac7c0..47111c9d8e 100644
 --- a/make/autoconf/build-aux/config.sub
 +++ b/make/autoconf/build-aux/config.sub
 @@ -41,7 +41,8 @@ if echo $* | grep pc-msys >/dev/null ; then
@@ -24,10 +24,10 @@ index 3c280ac7c0f28f2c7d5b90267f23411e31b0c835..47111c9d8e0f0ccf76252652ba543645
              config=`echo $1 | sed 's/^aarch64-/arm-/'`
              sub_args="$sub_args $config"
 diff --git a/make/autoconf/flags-cflags.m4 b/make/autoconf/flags-cflags.m4
-index 6a6db9089eb4d3b947c715c631d2152cebf5d2e7..b0ed34ac6a91e60ec902f31c39a0ce52cbe7e55a 100644
+index 3c5ba9ccce..094f79484e 100644
 --- a/make/autoconf/flags-cflags.m4
 +++ b/make/autoconf/flags-cflags.m4
-@@ -436,7 +436,8 @@ AC_DEFUN([FLAGS_SETUP_CFLAGS_HELPER],
+@@ -405,7 +405,8 @@ AC_DEFUN([FLAGS_SETUP_CFLAGS_HELPER],
    #### OS DEFINES, these should be independent on toolchain
    if test "x$OPENJDK_TARGET_OS" = xlinux; then
      CFLAGS_OS_DEF_JVM="-DLINUX"
@@ -38,7 +38,7 @@ index 6a6db9089eb4d3b947c715c631d2152cebf5d2e7..b0ed34ac6a91e60ec902f31c39a0ce52
      CFLAGS_OS_DEF_JVM="-DSOLARIS"
      CFLAGS_OS_DEF_JDK="-D__solaris__"
 diff --git a/make/autoconf/lib-freetype.m4 b/make/autoconf/lib-freetype.m4
-index 99e9ebe547479002ea027553df0b1d89b9b2169a..8b2c797740b11e494f60bd4fb9a2c9c838060699 100644
+index 99e9ebe547..8b2c797740 100644
 --- a/make/autoconf/lib-freetype.m4
 +++ b/make/autoconf/lib-freetype.m4
 @@ -106,7 +106,7 @@ AC_DEFUN_ONCE([LIB_SETUP_FREETYPE],
@@ -51,7 +51,7 @@ index 99e9ebe547479002ea027553df0b1d89b9b2169a..8b2c797740b11e494f60bd4fb9a2c9c8
    fi
    if (test "x$with_freetype" != "x"); then
 diff --git a/make/autoconf/libraries.m4 b/make/autoconf/libraries.m4
-index 16e906bdc6a161488e99a5e32417be7314d4be1d..96807bd08b1d07fdc97b40879bda50b8bc0d9607 100644
+index 16e906bdc6..96807bd08b 100644
 --- a/make/autoconf/libraries.m4
 +++ b/make/autoconf/libraries.m4
 @@ -40,8 +40,8 @@ m4_include([lib-tests.m4])
@@ -77,7 +77,7 @@ index 16e906bdc6a161488e99a5e32417be7314d4be1d..96807bd08b1d07fdc97b40879bda50b8
    else
      # All other instances need fontconfig, even if building headless only,
 diff --git a/make/autoconf/platform.m4 b/make/autoconf/platform.m4
-index 5d1d9efa39992efaed5241d851e770de3f8a5abb..501dfadafd6c03448cbb0c267f8b2bc0545fd659 100644
+index 5d1d9efa39..501dfadafd 100644
 --- a/make/autoconf/platform.m4
 +++ b/make/autoconf/platform.m4
 @@ -178,6 +178,10 @@ AC_DEFUN([PLATFORM_EXTRACT_VARS_FROM_OS],
@@ -92,7 +92,7 @@ index 5d1d9efa39992efaed5241d851e770de3f8a5abb..501dfadafd6c03448cbb0c267f8b2bc0
        VAR_OS=solaris
        VAR_OS_TYPE=unix
 diff --git a/make/autoconf/toolchain.m4 b/make/autoconf/toolchain.m4
-index 24151ad49e8b79d12877a6be3f252502d9d995db..7a21fa3da57a009879c53e2a8d0e41a2aac776b1 100644
+index 1bba0eb88e..2dad629047 100644
 --- a/make/autoconf/toolchain.m4
 +++ b/make/autoconf/toolchain.m4
 @@ -35,10 +35,10 @@
@@ -140,7 +140,7 @@ index 24151ad49e8b79d12877a6be3f252502d9d995db..7a21fa3da57a009879c53e2a8d0e41a2
      # If we are not cross compiling, use the normal target compilers for
      # building the build platform executables.
 diff --git a/make/common/JdkNativeCompilation.gmk b/make/common/JdkNativeCompilation.gmk
-index b86df0f8bae6ca40b30b93b9499b84acc7dd3f11..9958293663a879c20a078572627c3bd8a9c3cd6a 100644
+index b86df0f8ba..9958293663 100644
 --- a/make/common/JdkNativeCompilation.gmk
 +++ b/make/common/JdkNativeCompilation.gmk
 @@ -41,6 +41,12 @@ FindSrcDirsForLib += \
@@ -157,7 +157,7 @@ index b86df0f8bae6ca40b30b93b9499b84acc7dd3f11..9958293663a879c20a078572627c3bd8
    $(call uniq, $(wildcard \
        $(TOPDIR)/src/$(strip $1)/$(OPENJDK_TARGET_OS)/native/$(strip $2) \
 diff --git a/make/common/Modules.gmk b/make/common/Modules.gmk
-index 95dc2d55b6f8d5ff7afd8b799359cd08b36896b0..2aea785a8d40e3d5ef6dd2b02cf948d373cc6a4f 100644
+index 95dc2d55b6..2aea785a8d 100644
 --- a/make/common/Modules.gmk
 +++ b/make/common/Modules.gmk
 @@ -241,6 +241,10 @@ TOP_SRC_DIRS += \
@@ -172,7 +172,7 @@ index 95dc2d55b6f8d5ff7afd8b799359cd08b36896b0..2aea785a8d40e3d5ef6dd2b02cf948d3
  ifneq ($(OPENJDK_TARGET_OS), $(OPENJDK_TARGET_OS_TYPE))
    SRC_SUBDIRS += $(OPENJDK_TARGET_OS_TYPE)/classes
 diff --git a/make/common/Utils.gmk b/make/common/Utils.gmk
-index acb6a303131d57e30347f973b63be4a4036a67a1..b399556b1f26c504a7bfc31223ab99cbf716fba4 100644
+index acb6a30313..b399556b1f 100644
 --- a/make/common/Utils.gmk
 +++ b/make/common/Utils.gmk
 @@ -299,6 +299,12 @@ check-jvm-variant = \
@@ -189,7 +189,7 @@ index acb6a303131d57e30347f973b63be4a4036a67a1..b399556b1f26c504a7bfc31223ab99cb
    $(strip $(if $(filter $(OPENJDK_TARGET_OS_TYPE), $1), true, false))
  
 diff --git a/make/hotspot/lib/JvmMapfile.gmk b/make/hotspot/lib/JvmMapfile.gmk
-index ba44e579832956d0179ddaf52814b8be92a22b74..6c5b02343f4b938f14fb3ffce3fd760d5194ce3c 100644
+index ba44e57983..6c5b02343f 100644
 --- a/make/hotspot/lib/JvmMapfile.gmk
 +++ b/make/hotspot/lib/JvmMapfile.gmk
 @@ -64,7 +64,7 @@ endif
@@ -202,7 +202,7 @@ index ba44e579832956d0179ddaf52814b8be92a22b74..6c5b02343f4b938f14fb3ffce3fd760d
    ifneq ($(FILTER_SYMBOLS_PATTERN), )
      FILTER_SYMBOLS_PATTERN := $(FILTER_SYMBOLS_PATTERN)|
 diff --git a/make/hotspot/lib/JvmOverrideFiles.gmk b/make/hotspot/lib/JvmOverrideFiles.gmk
-index 7a0f2ab4b70139860fe33995a85ba1cc8f3b0f26..9c4521767eddc072a5fb3449c94db0e22621a012 100644
+index ed961352e1..1160e595d3 100644
 --- a/make/hotspot/lib/JvmOverrideFiles.gmk
 +++ b/make/hotspot/lib/JvmOverrideFiles.gmk
 @@ -31,8 +31,6 @@ $(eval $(call IncludeCustomExtension, hotspot/lib/JvmOverrideFiles.gmk))
@@ -214,7 +214,7 @@ index 7a0f2ab4b70139860fe33995a85ba1cc8f3b0f26..9c4521767eddc072a5fb3449c94db0e2
    BUILD_LIBJVM_assembler_x86.cpp_CXXFLAGS := -Wno-maybe-uninitialized
    BUILD_LIBJVM_cardTableBarrierSetAssembler_x86.cpp_CXXFLAGS := -Wno-maybe-uninitialized
    BUILD_LIBJVM_interp_masm_x86.cpp_CXXFLAGS := -Wno-uninitialized
-@@ -68,7 +66,8 @@ ifeq ($(call isTargetOs, linux), true)
+@@ -64,7 +62,8 @@ ifeq ($(call isTargetOs, linux), true)
  	#
    endif
  
@@ -225,10 +225,10 @@ index 7a0f2ab4b70139860fe33995a85ba1cc8f3b0f26..9c4521767eddc072a5fb3449c94db0e2
      # significantly reduce the GC pause time on 32 bit Linux/Unix platforms by
      # compiling without the PIC flag (-fPIC on linux).
 diff --git a/make/lib/Awt2dLibraries.gmk b/make/lib/Awt2dLibraries.gmk
-index d50e5fa4cf099415ac0a405aebf8a066a38b221b..27366a53ea60adc5eae878bf83cff6bd5add8260 100644
+index 73bb932519..a08814d823 100644
 --- a/make/lib/Awt2dLibraries.gmk
 +++ b/make/lib/Awt2dLibraries.gmk
-@@ -659,7 +659,7 @@ $(eval $(call SetupJdkLibrary, BUILD_LIBFONTMANAGER, \
+@@ -663,7 +663,7 @@ $(eval $(call SetupJdkLibrary, BUILD_LIBFONTMANAGER, \
      LDFLAGS_unix := -L$(INSTALL_LIBRARIES_HERE), \
      LDFLAGS_aix := -Wl$(COMMA)-berok, \
      LIBS := $(BUILD_LIBFONTMANAGER_FONTLIB), \
@@ -237,7 +237,7 @@ index d50e5fa4cf099415ac0a405aebf8a066a38b221b..27366a53ea60adc5eae878bf83cff6bd
      LIBS_macosx := -lawt_lwawt -framework CoreText -framework CoreFoundation -framework CoreGraphics, \
      LIBS_windows := $(WIN_JAVA_LIB) advapi32.lib user32.lib gdi32.lib \
          $(WIN_AWT_LIB), \
-@@ -902,7 +902,7 @@ ifeq ($(ENABLE_HEADLESS_ONLY), false)
+@@ -906,7 +906,7 @@ ifeq ($(ENABLE_HEADLESS_ONLY), false)
        LIBS_aix := -liconv, \
    ))
  
@@ -247,10 +247,10 @@ index d50e5fa4cf099415ac0a405aebf8a066a38b221b..27366a53ea60adc5eae878bf83cff6bd
    ifeq ($(call isTargetOs, macosx), true)
      $(BUILD_LIBSPLASHSCREEN): $(call FindLib, $(MODULE), osxapp)
 diff --git a/make/lib/CoreLibraries.gmk b/make/lib/CoreLibraries.gmk
-index 94df51e541d4159fa29038f25883715dd893d095..53f9102fde5731133c9b04492ba42a169611a0e5 100644
+index 6b6b5cca7f..38b32bfdf9 100644
 --- a/make/lib/CoreLibraries.gmk
 +++ b/make/lib/CoreLibraries.gmk
-@@ -127,6 +127,10 @@ $(eval $(call SetupJdkLibrary, BUILD_LIBJAVA, \
+@@ -126,6 +126,10 @@ $(eval $(call SetupJdkLibrary, BUILD_LIBJAVA, \
  
  TARGETS += $(BUILD_LIBJAVA)
  
@@ -262,7 +262,7 @@ index 94df51e541d4159fa29038f25883715dd893d095..53f9102fde5731133c9b04492ba42a16
  
  $(BUILD_LIBJAVA): $(BUILD_LIBFDLIBM)
 diff --git a/make/lib/Lib-java.desktop.gmk b/make/lib/Lib-java.desktop.gmk
-index 25c328689fe88cf5f44a3382eec4fc1d05fea5d9..4fb3b8c1a676900efaa7e88b86a9741aa9733619 100644
+index 25c328689f..4fb3b8c1a6 100644
 --- a/make/lib/Lib-java.desktop.gmk
 +++ b/make/lib/Lib-java.desktop.gmk
 @@ -78,7 +78,7 @@ ifeq ($(call isTargetOs, aix), false)
@@ -275,7 +275,7 @@ index 25c328689fe88cf5f44a3382eec4fc1d05fea5d9..4fb3b8c1a676900efaa7e88b86a9741a
  endif
  
 diff --git a/make/lib/Lib-java.instrument.gmk b/make/lib/Lib-java.instrument.gmk
-index d5e0400e746d1fedc22ec4a9def2662282ba159a..466bf4aaffeb64ce67fc2d4997d187091272c3eb 100644
+index d5e0400e74..466bf4aaff 100644
 --- a/make/lib/Lib-java.instrument.gmk
 +++ b/make/lib/Lib-java.instrument.gmk
 @@ -39,9 +39,11 @@ endif
@@ -291,7 +291,7 @@ index d5e0400e746d1fedc22ec4a9def2662282ba159a..466bf4aaffeb64ce67fc2d4997d18709
      LDFLAGS := $(LDFLAGS_JDKLIB) \
          $(call SET_SHARED_LIBRARY_ORIGIN) \
 diff --git a/make/lib/Lib-jdk.crypto.ec.gmk b/make/lib/Lib-jdk.crypto.ec.gmk
-index dfecc1d3cbdaec6087f315d051c8a69fdac09170..516dddfb8b79ee5076a8c56c2729bc166f3e06c9 100644
+index dfecc1d3cb..516dddfb8b 100644
 --- a/make/lib/Lib-jdk.crypto.ec.gmk
 +++ b/make/lib/Lib-jdk.crypto.ec.gmk
 @@ -47,7 +47,7 @@ ifeq ($(ENABLE_INTREE_EC), true)
@@ -304,7 +304,7 @@ index dfecc1d3cbdaec6087f315d051c8a69fdac09170..516dddfb8b79ee5076a8c56c2729bc16
        LIBS := $(LIBCXX), \
    ))
 diff --git a/make/lib/Lib-jdk.hotspot.agent.gmk b/make/lib/Lib-jdk.hotspot.agent.gmk
-index 07bd7d74274a5f944d6283365cb3a51a25c093df..813bf22abbcce5b83a7886a21e79b07eecb53363 100644
+index 07bd7d7427..813bf22abb 100644
 --- a/make/lib/Lib-jdk.hotspot.agent.gmk
 +++ b/make/lib/Lib-jdk.hotspot.agent.gmk
 @@ -72,6 +72,6 @@ $(eval $(call SetupJdkLibrary, BUILD_LIBSA, \
@@ -316,7 +316,7 @@ index 07bd7d74274a5f944d6283365cb3a51a25c093df..813bf22abbcce5b83a7886a21e79b07e
  
  ################################################################################
 diff --git a/make/lib/Lib-jdk.jdwp.agent.gmk b/make/lib/Lib-jdk.jdwp.agent.gmk
-index f00f0760fb6b6f4c1c7e59ccd44780b0402e22b3..23af58ca5daef1869a0e31d8f62759c90435e2ff 100644
+index f00f0760fb..23af58ca5d 100644
 --- a/make/lib/Lib-jdk.jdwp.agent.gmk
 +++ b/make/lib/Lib-jdk.jdwp.agent.gmk
 @@ -54,9 +54,11 @@ $(eval $(call SetupJdkLibrary, BUILD_LIBJDWP, \
@@ -332,7 +332,7 @@ index f00f0760fb6b6f4c1c7e59ccd44780b0402e22b3..23af58ca5daef1869a0e31d8f62759c9
          $(call SET_SHARED_LIBRARY_ORIGIN), \
      LIBS := $(JDKLIB_LIBS), \
 diff --git a/make/lib/Lib-jdk.net.gmk b/make/lib/Lib-jdk.net.gmk
-index 7e828018950c378f07ea545efd0c066f21984f1c..26700aef48d731da99e39c7b473d566a6555dd74 100644
+index 7e82801895..26700aef48 100644
 --- a/make/lib/Lib-jdk.net.gmk
 +++ b/make/lib/Lib-jdk.net.gmk
 @@ -27,7 +27,7 @@ include LibCommon.gmk
@@ -345,7 +345,7 @@ index 7e828018950c378f07ea545efd0c066f21984f1c..26700aef48d731da99e39c7b473d566a
    $(eval $(call SetupJdkLibrary, BUILD_LIBEXTNET, \
        NAME := extnet, \
 diff --git a/make/lib/Lib-jdk.pack.gmk b/make/lib/Lib-jdk.pack.gmk
-index f401e03e7c0f3721ab0025b714515b2d330e6fb0..110bdb18bf93dce4bdb218b11f43ca6aaa5ee87d 100644
+index f401e03e7c..110bdb18bf 100644
 --- a/make/lib/Lib-jdk.pack.gmk
 +++ b/make/lib/Lib-jdk.pack.gmk
 @@ -37,7 +37,7 @@ $(eval $(call SetupJdkLibrary, BUILD_LIBUNPACK, \
@@ -358,7 +358,7 @@ index f401e03e7c0f3721ab0025b714515b2d330e6fb0..110bdb18bf93dce4bdb218b11f43ca6a
      LDFLAGS_windows := -map:$(SUPPORT_OUTPUTDIR)/native/$(MODULE)/unpack.map -debug, \
      LIBS_unix := -ljvm $(LIBCXX) -ljava, \
 diff --git a/src/hotspot/cpu/arm/icache_arm.cpp b/src/hotspot/cpu/arm/icache_arm.cpp
-index ae163619fdc52e703e013b848c582fb70609c916..a3be3f99977c7e910bee05eb6d4330b81810f0eb 100644
+index ae163619fd..a3be3f9997 100644
 --- a/src/hotspot/cpu/arm/icache_arm.cpp
 +++ b/src/hotspot/cpu/arm/icache_arm.cpp
 @@ -67,7 +67,7 @@ static int icache_flush(address addr, int lines, int magic) {
@@ -371,7 +371,7 @@ index ae163619fdc52e703e013b848c582fb70609c916..a3be3f99977c7e910bee05eb6d4330b8
  }
  
 diff --git a/src/hotspot/os/linux/os_linux.cpp b/src/hotspot/os/linux/os_linux.cpp
-index 2842a11f921174653f03c45aee8f3b96ae5524b7..10782a97d2dcff73cc82ad7f7315fb5d83e3c922 100644
+index 0af357ea56..f53da3ca20 100644
 --- a/src/hotspot/os/linux/os_linux.cpp
 +++ b/src/hotspot/os/linux/os_linux.cpp
 @@ -133,7 +133,7 @@
@@ -458,9 +458,9 @@ index 2842a11f921174653f03c45aee8f3b96ae5524b7..10782a97d2dcff73cc82ad7f7315fb5d
 +#endif
 +}
  
- // check if addr is inside libjvm.so
- bool os::address_is_in_vm(address addr) {
-@@ -1830,6 +1844,30 @@ bool os::dll_address_to_library_name(address addr, char* buf,
+ static bool file_exists(const char* filename) {
+   struct stat statbuf;
+@@ -1838,6 +1852,30 @@ bool os::dll_address_to_library_name(address addr, char* buf,
    return false;
  }
  
@@ -491,7 +491,7 @@ index 2842a11f921174653f03c45aee8f3b96ae5524b7..10782a97d2dcff73cc82ad7f7315fb5d
  // Loads .dll/.so and
  // in case of error it checks if .dll/.so was built for the
  // same architecture as Hotspot is running on
-@@ -2883,6 +2921,19 @@ void os::jvm_path(char *buf, jint buflen) {
+@@ -2891,6 +2929,19 @@ void os::jvm_path(char *buf, jint buflen) {
                                           CAST_FROM_FN_PTR(address, os::jvm_path),
                                           dli_fname, sizeof(dli_fname), NULL);
    assert(ret, "cannot locate libjvm");
@@ -511,7 +511,7 @@ index 2842a11f921174653f03c45aee8f3b96ae5524b7..10782a97d2dcff73cc82ad7f7315fb5d
    char *rp = NULL;
    if (ret && dli_fname[0] != '\0') {
      rp = os::Posix::realpath(dli_fname, buf, buflen);
-@@ -2948,6 +2999,7 @@ void os::jvm_path(char *buf, jint buflen) {
+@@ -2956,6 +3007,7 @@ void os::jvm_path(char *buf, jint buflen) {
        }
      }
    }
@@ -519,7 +519,7 @@ index 2842a11f921174653f03c45aee8f3b96ae5524b7..10782a97d2dcff73cc82ad7f7315fb5d
  
    strncpy(saved_jvm_path, buf, MAXPATHLEN);
    saved_jvm_path[MAXPATHLEN - 1] = '\0';
-@@ -3401,7 +3453,8 @@ void os::Linux::sched_getcpu_init() {
+@@ -3409,7 +3461,8 @@ void os::Linux::sched_getcpu_init() {
    }
  
    if (sched_getcpu() == -1) {
@@ -529,7 +529,7 @@ index 2842a11f921174653f03c45aee8f3b96ae5524b7..10782a97d2dcff73cc82ad7f7315fb5d
    }
  }
  
-@@ -4170,6 +4223,8 @@ void os::large_page_init() {
+@@ -4178,6 +4231,8 @@ void os::large_page_init() {
    #define SHM_HUGETLB 04000
  #endif
  
@@ -538,7 +538,7 @@ index 2842a11f921174653f03c45aee8f3b96ae5524b7..10782a97d2dcff73cc82ad7f7315fb5d
  #define shm_warning_format(format, ...)              \
    do {                                               \
      if (UseLargePages &&                             \
-@@ -4262,8 +4317,11 @@ static char* shmat_large_pages(int shmid, size_t bytes, size_t alignment, char*
+@@ -4270,8 +4325,11 @@ static char* shmat_large_pages(int shmid, size_t bytes, size_t alignment, char*
    }
  }
  
@@ -550,7 +550,7 @@ index 2842a11f921174653f03c45aee8f3b96ae5524b7..10782a97d2dcff73cc82ad7f7315fb5d
    // "exec" is passed in but not used.  Creating the shared image for
    // the code cache doesn't have an SHM_X executable permission to check.
    assert(UseLargePages && UseSHM, "only for SHM large pages");
-@@ -4306,6 +4364,10 @@ char* os::Linux::reserve_memory_special_shm(size_t bytes, size_t alignment,
+@@ -4314,6 +4372,10 @@ char* os::Linux::reserve_memory_special_shm(size_t bytes, size_t alignment,
    shmctl(shmid, IPC_RMID, NULL);
  
    return addr;
@@ -561,7 +561,7 @@ index 2842a11f921174653f03c45aee8f3b96ae5524b7..10782a97d2dcff73cc82ad7f7315fb5d
  }
  
  static void warn_on_large_pages_failure(char* req_addr, size_t bytes,
-@@ -4479,8 +4541,13 @@ char* os::reserve_memory_special(size_t bytes, size_t alignment,
+@@ -4487,8 +4549,13 @@ char* os::reserve_memory_special(size_t bytes, size_t alignment,
  }
  
  bool os::Linux::release_memory_special_shm(char* base, size_t bytes) {
@@ -575,7 +575,7 @@ index 2842a11f921174653f03c45aee8f3b96ae5524b7..10782a97d2dcff73cc82ad7f7315fb5d
  }
  
  bool os::Linux::release_memory_special_huge_tlbfs(char* base, size_t bytes) {
-@@ -6280,7 +6347,46 @@ bool os::is_thread_cpu_time_supported() {
+@@ -6288,7 +6355,46 @@ bool os::is_thread_cpu_time_supported() {
  // Linux doesn't yet have a (official) notion of processor sets,
  // so just return the system wide load average.
  int os::loadavg(double loadavg[], int nelem) {
@@ -623,7 +623,7 @@ index 2842a11f921174653f03c45aee8f3b96ae5524b7..10782a97d2dcff73cc82ad7f7315fb5d
  
  void os::pause() {
 diff --git a/src/hotspot/os/linux/os_perf_linux.cpp b/src/hotspot/os/linux/os_perf_linux.cpp
-index 83dc3c9e92f52ca166cf241a15c894ef76d6f053..bdab9afe035c2af164b9513c771f6379f2e6e76c 100644
+index 83dc3c9e92..bdab9afe03 100644
 --- a/src/hotspot/os/linux/os_perf_linux.cpp
 +++ b/src/hotspot/os/linux/os_perf_linux.cpp
 @@ -45,9 +45,312 @@
@@ -940,7 +940,7 @@ index 83dc3c9e92f52ca166cf241a15c894ef76d6f053..bdab9afe035c2af164b9513c771f6379
     /proc/[number]/stat
                Status information about the process.  This is used by ps(1).  It is defined in /usr/src/linux/fs/proc/array.c.
 diff --git a/src/hotspot/os/linux/perfMemory_linux.cpp b/src/hotspot/os/linux/perfMemory_linux.cpp
-index b3f637811fb709ce523e5a5932be3708ebc30d73..4a243f4f5bc66cdd477d56340faf72a236b42cff 100644
+index b3f637811f..4a243f4f5b 100644
 --- a/src/hotspot/os/linux/perfMemory_linux.cpp
 +++ b/src/hotspot/os/linux/perfMemory_linux.cpp
 @@ -149,7 +149,7 @@ static void save_memory_to_file(char* addr, size_t size) {
@@ -962,7 +962,7 @@ index b3f637811fb709ce523e5a5932be3708ebc30d73..4a243f4f5bc66cdd477d56340faf72a2
    if (nspid == -1) {
      searchpid = vmid;
 diff --git a/src/hotspot/os/posix/os_posix.cpp b/src/hotspot/os/posix/os_posix.cpp
-index 94beefe01893695fd1e79528078cd1d3834adbae..53a7d359316952fe0ba56c94b6d884e376ace0e6 100644
+index 94beefe018..53a7d35931 100644
 --- a/src/hotspot/os/posix/os_posix.cpp
 +++ b/src/hotspot/os/posix/os_posix.cpp
 @@ -46,7 +46,9 @@
@@ -992,7 +992,7 @@ index 94beefe01893695fd1e79528078cd1d3834adbae..53a7d359316952fe0ba56c94b6d884e3
  
  static void print_rlimit(outputStream* st, const char* msg,
 diff --git a/src/hotspot/os_cpu/linux_aarch64/threadLS_linux_aarch64.s b/src/hotspot/os_cpu/linux_aarch64/threadLS_linux_aarch64.s
-index f541844b9d6dfd9d230ad73d0f19184731139af6..727cb0b84e5bc01bca2d27cbecaee3ed18250a7e 100644
+index f541844b9d..727cb0b84e 100644
 --- a/src/hotspot/os_cpu/linux_aarch64/threadLS_linux_aarch64.s
 +++ b/src/hotspot/os_cpu/linux_aarch64/threadLS_linux_aarch64.s
 @@ -18,27 +18,3 @@
@@ -1024,7 +1024,7 @@ index f541844b9d6dfd9d230ad73d0f19184731139af6..727cb0b84e5bc01bca2d27cbecaee3ed
 -
 -	.size _ZN10JavaThread25aarch64_get_thread_helperEv, .-_ZN10JavaThread25aarch64_get_thread_helperEv
 diff --git a/src/hotspot/os_cpu/linux_aarch64/thread_linux_aarch64.hpp b/src/hotspot/os_cpu/linux_aarch64/thread_linux_aarch64.hpp
-index 985b664aaf5d4757829330334ad78f945a455f74..a96d4441c9a4da1408f2138650690ee0c123461f 100644
+index 985b664aaf..a96d4441c9 100644
 --- a/src/hotspot/os_cpu/linux_aarch64/thread_linux_aarch64.hpp
 +++ b/src/hotspot/os_cpu/linux_aarch64/thread_linux_aarch64.hpp
 @@ -60,7 +60,14 @@ private:
@@ -1045,7 +1045,7 @@ index 985b664aaf5d4757829330334ad78f945a455f74..a96d4441c9a4da1408f2138650690ee0
    // have separate register stacks (Itanium).
 diff --git a/src/hotspot/os_cpu/linux_arm/fpu_control.h b/src/hotspot/os_cpu/linux_arm/fpu_control.h
 new file mode 100644
-index 0000000000000000000000000000000000000000..24d387abc5c6fe6e70dd7632b520a12017eb0324
+index 0000000000..6a2e08808a
 --- /dev/null
 +++ b/src/hotspot/os_cpu/linux_arm/fpu_control.h
 @@ -0,0 +1,59 @@
@@ -1110,7 +1110,7 @@ index 0000000000000000000000000000000000000000..24d387abc5c6fe6e70dd7632b520a120
 +#endif /* _FPU_CONTROL_H */
 \ No newline at end of file
 diff --git a/src/hotspot/os_cpu/linux_arm/linux_arm_32.s b/src/hotspot/os_cpu/linux_arm/linux_arm_32.s
-index ededd0fe6e375b448540654b789c7ff3f455ff77..29fcd9a3f7ea8d5db64eabfa968c7d25fa9275e5 100644
+index ededd0fe6e..29fcd9a3f7 100644
 --- a/src/hotspot/os_cpu/linux_arm/linux_arm_32.s
 +++ b/src/hotspot/os_cpu/linux_arm/linux_arm_32.s
 @@ -94,7 +94,7 @@ dw_f2b_loop_32:
@@ -1234,7 +1234,7 @@ index ededd0fe6e375b448540654b789c7ff3f455ff77..29fcd9a3f7ea8d5db64eabfa968c7d25
          cmp     r2, #16
  	blt	cl_b2f_copy_8
 diff --git a/src/hotspot/os_cpu/linux_arm/os_linux_arm.cpp b/src/hotspot/os_cpu/linux_arm/os_linux_arm.cpp
-index 8f54f0748dbe01632d6eac88856080b22fa6be7c..fcb0a51e73779e026ac50ae0ed71b4828ebf5d10 100644
+index 8f54f0748d..fcb0a51e73 100644
 --- a/src/hotspot/os_cpu/linux_arm/os_linux_arm.cpp
 +++ b/src/hotspot/os_cpu/linux_arm/os_linux_arm.cpp
 @@ -71,7 +71,11 @@
@@ -1277,7 +1277,7 @@ index 8f54f0748dbe01632d6eac88856080b22fa6be7c..fcb0a51e73779e026ac50ae0ed71b482
  #endif
 diff --git a/src/hotspot/os_cpu/linux_x86/fpu_control.h b/src/hotspot/os_cpu/linux_x86/fpu_control.h
 new file mode 100644
-index 0000000000000000000000000000000000000000..ec24371cf5f31e074c1db1366eb58128cc6cf6f6
+index 0000000000..03f9f7e6a2
 --- /dev/null
 +++ b/src/hotspot/os_cpu/linux_x86/fpu_control.h
 @@ -0,0 +1,109 @@
@@ -1392,7 +1392,7 @@ index 0000000000000000000000000000000000000000..ec24371cf5f31e074c1db1366eb58128
 +#endif	/* fpu_control.h */
 \ No newline at end of file
 diff --git a/src/hotspot/os_cpu/linux_x86/os_linux_x86.cpp b/src/hotspot/os_cpu/linux_x86/os_linux_x86.cpp
-index 247da0a81180560df0fa9c34a73e42c5025b87cf..1ccc01ae16decce58d893080ff152a3c388c45f5 100644
+index 247da0a811..1ccc01ae16 100644
 --- a/src/hotspot/os_cpu/linux_x86/os_linux_x86.cpp
 +++ b/src/hotspot/os_cpu/linux_x86/os_linux_x86.cpp
 @@ -75,8 +75,10 @@
@@ -1408,7 +1408,7 @@ index 247da0a81180560df0fa9c34a73e42c5025b87cf..1ccc01ae16decce58d893080ff152a3c
  
  #ifdef AMD64
 diff --git a/src/hotspot/share/opto/memnode.cpp b/src/hotspot/share/opto/memnode.cpp
-index e194386b566716dcb69eac16f7dd31bdde1f629d..b05e9a876f54cbc7d75d531a8c8fdc6f89f4c02c 100644
+index e194386b56..b05e9a876f 100644
 --- a/src/hotspot/share/opto/memnode.cpp
 +++ b/src/hotspot/share/opto/memnode.cpp
 @@ -4251,9 +4251,9 @@ Node* InitializeNode::complete_stores(Node* rawctl, Node* rawmem, Node* rawptr,
@@ -1424,7 +1424,7 @@ index e194386b566716dcb69eac16f7dd31bdde1f629d..b05e9a876f54cbc7d75d531a8c8fdc6f
    Node* zmem = zero_memory();   // initially zero memory state
    Node* inits = zmem;           // accumulating a linearized chain of inits
 diff --git a/src/hotspot/share/utilities/elfFile.hpp b/src/hotspot/share/utilities/elfFile.hpp
-index 35788b940cc6ece468d170054d10a8cdac659d86..23278d59572aefa9aa91c211f46526fe82acd45e 100644
+index 35788b940c..23278d5957 100644
 --- a/src/hotspot/share/utilities/elfFile.hpp
 +++ b/src/hotspot/share/utilities/elfFile.hpp
 @@ -47,8 +47,10 @@ typedef Elf64_Phdr      Elf_Phdr;
@@ -1451,7 +1451,7 @@ index 35788b940cc6ece468d170054d10a8cdac659d86..23278d59572aefa9aa91c211f46526fe
  #include "globalDefinitions.hpp"
  #include "memory/allocation.hpp"
 diff --git a/src/hotspot/share/utilities/globalDefinitions_gcc.hpp b/src/hotspot/share/utilities/globalDefinitions_gcc.hpp
-index db4ef3af63f3d08b13145ae2495de3ce90147c0b..98cc76c36ad2fc705b241de6f4063d7efccd3891 100644
+index db4ef3af63..98cc76c36a 100644
 --- a/src/hotspot/share/utilities/globalDefinitions_gcc.hpp
 +++ b/src/hotspot/share/utilities/globalDefinitions_gcc.hpp
 @@ -56,6 +56,10 @@
@@ -1467,7 +1467,7 @@ index db4ef3af63f3d08b13145ae2495de3ce90147c0b..98cc76c36ad2fc705b241de6f4063d7e
  #include <sys/regset.h>
 diff --git a/src/java.base/share/native/libtinyiconv/iconv.cpp b/src/java.base/share/native/libtinyiconv/iconv.cpp
 new file mode 100644
-index 0000000000000000000000000000000000000000..5f47cfe7b66eeb18db3664cb86533b903557803e
+index 0000000000..d39171b9d8
 --- /dev/null
 +++ b/src/java.base/share/native/libtinyiconv/iconv.cpp
 @@ -0,0 +1,443 @@
@@ -1916,7 +1916,7 @@ index 0000000000000000000000000000000000000000..5f47cfe7b66eeb18db3664cb86533b90
 +#endif // __ANDROID__
 \ No newline at end of file
 diff --git a/src/java.base/unix/classes/sun/net/dns/ResolverConfigurationImpl.java b/src/java.base/unix/classes/sun/net/dns/ResolverConfigurationImpl.java
-index 5036465d46d9bb6dff3d6078f75aa8523b32d117..9e1eaab08dafd9509ae4bbc5e28b461ff630d0a8 100644
+index 5036465d46..9e1eaab08d 100644
 --- a/src/java.base/unix/classes/sun/net/dns/ResolverConfigurationImpl.java
 +++ b/src/java.base/unix/classes/sun/net/dns/ResolverConfigurationImpl.java
 @@ -62,9 +62,11 @@ public class ResolverConfigurationImpl
@@ -1933,7 +1933,7 @@ index 5036465d46d9bb6dff3d6078f75aa8523b32d117..9e1eaab08dafd9509ae4bbc5e28b461f
              while ((line = in.readLine()) != null) {
                  int maxvalues = maxperkeyword;
 diff --git a/src/java.base/unix/native/libjava/java_props_md.c b/src/java.base/unix/native/libjava/java_props_md.c
-index 71c30c405bbcbd52e7ecd5fd0baadb68e853ae4e..7457c97e3f0e8f143991a31485017605f34ef3a1 100644
+index 71c30c405b..7457c97e3f 100644
 --- a/src/java.base/unix/native/libjava/java_props_md.c
 +++ b/src/java.base/unix/native/libjava/java_props_md.c
 @@ -46,6 +46,100 @@
@@ -2038,7 +2038,7 @@ index 71c30c405bbcbd52e7ecd5fd0baadb68e853ae4e..7457c97e3f0e8f143991a31485017605
  #if !defined(P_tmpdir)
  #include <paths.h>
 diff --git a/src/java.base/unix/native/libjava/jni_util_md.c b/src/java.base/unix/native/libjava/jni_util_md.c
-index 87b43f2cebcee872638dce2e3ac6e7a6ab117d69..0069169fd743d203599eb63ad1845474318e7ca1 100644
+index 87b43f2ceb..0069169fd7 100644
 --- a/src/java.base/unix/native/libjava/jni_util_md.c
 +++ b/src/java.base/unix/native/libjava/jni_util_md.c
 @@ -30,7 +30,7 @@
@@ -2052,7 +2052,7 @@ index 87b43f2cebcee872638dce2e3ac6e7a6ab117d69..0069169fd743d203599eb63ad1845474
  extern int __xpg_strerror_r(int, char *, size_t);
 diff --git a/src/java.base/unix/native/libjava/posix_spawn.c b/src/java.base/unix/native/libjava/posix_spawn.c
 new file mode 100644
-index 0000000000000000000000000000000000000000..3cb12163081b10afed1b49d21974433a644d5618
+index 0000000000..ffd73875c7
 --- /dev/null
 +++ b/src/java.base/unix/native/libjava/posix_spawn.c
 @@ -0,0 +1,147 @@
@@ -2206,7 +2206,7 @@ index 0000000000000000000000000000000000000000..3cb12163081b10afed1b49d21974433a
 \ No newline at end of file
 diff --git a/src/java.base/unix/native/libjava/posix_spawn.h b/src/java.base/unix/native/libjava/posix_spawn.h
 new file mode 100644
-index 0000000000000000000000000000000000000000..7b7976e2a187a01101015cafc23ba9064c6f885e
+index 0000000000..b87e2f1efc
 --- /dev/null
 +++ b/src/java.base/unix/native/libjava/posix_spawn.h
 @@ -0,0 +1,53 @@
@@ -2265,10 +2265,10 @@ index 0000000000000000000000000000000000000000..7b7976e2a187a01101015cafc23ba906
 +#endif
 \ No newline at end of file
 diff --git a/src/java.base/unix/native/libjli/java_md_common.c b/src/java.base/unix/native/libjli/java_md_common.c
-index 48e57e380ffd14007460f80c0bca2af91c9b6a67..134325350d3ac66f1fed63eec800dc54c42bfd71 100644
+index 2d87a9ad1a..0e964c12fe 100644
 --- a/src/java.base/unix/native/libjli/java_md_common.c
 +++ b/src/java.base/unix/native/libjli/java_md_common.c
-@@ -79,6 +79,14 @@ TruncatePath(char *buf, jboolean pathisdll)
+@@ -72,6 +72,14 @@ TruncatePath(char *buf)
  jboolean
  GetApplicationHome(char *buf, jint bufsize)
  {
@@ -2284,7 +2284,7 @@ index 48e57e380ffd14007460f80c0bca2af91c9b6a67..134325350d3ac66f1fed63eec800dc54
      if (execname != NULL) {
          JLI_Snprintf(buf, bufsize, "%s", execname);
 diff --git a/src/java.base/unix/native/libjli/java_md_solinux.c b/src/java.base/unix/native/libjli/java_md_solinux.c
-index 160f9197522390d1db19ab46491a3383581e3fda..aa7565460a03f5f25b512d317581b810a9965703 100644
+index 160f919752..aa7565460a 100644
 --- a/src/java.base/unix/native/libjli/java_md_solinux.c
 +++ b/src/java.base/unix/native/libjli/java_md_solinux.c
 @@ -670,6 +670,57 @@ SetExecname(char **argv)
@@ -2357,7 +2357,7 @@ index 160f9197522390d1db19ab46491a3383581e3fda..aa7565460a03f5f25b512d317581b810
  
      if (exec_path == NULL) {
 diff --git a/src/java.base/unix/native/libnet/net_util_md.h b/src/java.base/unix/native/libnet/net_util_md.h
-index 59c37e67a04bfea17ee8f698e8a71bc0b71cdb4c..7d702bde37b736ba44192e28fe487bc8dca07763 100644
+index 59c37e67a0..7d702bde37 100644
 --- a/src/java.base/unix/native/libnet/net_util_md.h
 +++ b/src/java.base/unix/native/libnet/net_util_md.h
 @@ -26,6 +26,10 @@
@@ -2372,7 +2372,7 @@ index 59c37e67a04bfea17ee8f698e8a71bc0b71cdb4c..7d702bde37b736ba44192e28fe487bc8
  #include <poll.h>
  #include <sys/socket.h>
 diff --git a/src/java.base/unix/native/libnio/fs/UnixNativeDispatcher.c b/src/java.base/unix/native/libnio/fs/UnixNativeDispatcher.c
-index f93614e792a1f9969a3f63372e05059d213d47bf..25cc3b825812ee314aeb1f2312a3ab65a35c02dd 100644
+index f93614e792..25cc3b8258 100644
 --- a/src/java.base/unix/native/libnio/fs/UnixNativeDispatcher.c
 +++ b/src/java.base/unix/native/libnio/fs/UnixNativeDispatcher.c
 @@ -142,6 +142,7 @@ typedef int fstatat64_func(int, const char *, struct stat64 *, int);
@@ -2493,7 +2493,7 @@ index f93614e792a1f9969a3f63372e05059d213d47bf..25cc3b825812ee314aeb1f2312a3ab65
      if (err == -1) {
          throwUnixException(env, errno);
 diff --git a/src/java.desktop/unix/native/libawt/awt/awt_LoadLibrary.c b/src/java.desktop/unix/native/libawt/awt/awt_LoadLibrary.c
-index d5ce3f2edc33caa502a433dbfaf91fa7d364bb02..da3e76fc8adf9a06537f75dc3e7db39a7f8f0e22 100644
+index d5ce3f2edc..da3e76fc8a 100644
 --- a/src/java.desktop/unix/native/libawt/awt/awt_LoadLibrary.c
 +++ b/src/java.desktop/unix/native/libawt/awt/awt_LoadLibrary.c
 @@ -30,6 +30,7 @@
@@ -2549,7 +2549,7 @@ index d5ce3f2edc33caa502a433dbfaf91fa7d364bb02..da3e76fc8adf9a06537f75dc3e7db39a
      p = strrchr(buf, '/');
  #endif
 diff --git a/src/java.instrument/unix/native/libinstrument/EncodingSupport_md.c b/src/java.instrument/unix/native/libinstrument/EncodingSupport_md.c
-index 626c8b2cf846a0a903687190cfe00245da775b97..caf6cef825a008959c7ce0954a02cb757a6c0c6e 100644
+index 626c8b2cf8..caf6cef825 100644
 --- a/src/java.instrument/unix/native/libinstrument/EncodingSupport_md.c
 +++ b/src/java.instrument/unix/native/libinstrument/EncodingSupport_md.c
 @@ -64,7 +64,11 @@ utfInitialize(void)
@@ -2565,7 +2565,7 @@ index 626c8b2cf846a0a903687190cfe00245da775b97..caf6cef825a008959c7ce0954a02cb75
          UTF_DEBUG(("NO codeset returned by nl_langinfo(CODESET)\n"));
          return;
 diff --git a/src/jdk.jdwp.agent/share/native/libjdwp/utf_util.c b/src/jdk.jdwp.agent/share/native/libjdwp/utf_util.c
-index 3fb38893e7d5e16c17e623b931ab470432de8107..20ac7b27096c32920bb5dde3a7da019315946a59 100644
+index 3fb38893e7..20ac7b2709 100644
 --- a/src/jdk.jdwp.agent/share/native/libjdwp/utf_util.c
 +++ b/src/jdk.jdwp.agent/share/native/libjdwp/utf_util.c
 @@ -483,7 +483,11 @@ static int iconvConvert(conv_direction drn, char *bytes, size_t len, char *outpu
